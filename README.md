@@ -1,36 +1,160 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📦 Frontend – Sistema de Proveedores
 
-## Getting Started
+Frontend desarrollado en Next.js (App Router) para la gestión de proveedores, autenticación JWT, control de roles y permisos, y UI con PrimeReact.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+# 🧪 Requisitos
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Node.js 18 o superior
+- npm o yarn
+- Backend NestJS en ejecución
+- Base de datos configurada en el backend
+- Variables de entorno correctamente definidas
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# 🚀 Instalación
 
-## Learn More
+- Clonar repositorio
+git clone <repo-url>
 
-To learn more about Next.js, take a look at the following resources:
+- Entrar al proyecto
+cd frontend
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Instalar dependencias
+npm install
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+# ⚙️ Variables de entorno
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- NEXT_PUBLIC_API_URL=http://localhost:4000/api/v1
+- NEXT_PUBLIC_URL=http://localhost:3000/
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+# ▶️ Ejecutar proyecto
+
+- npm run dev
+
+Abrir en navegador:
+- http://localhost:3000
+
+---
+
+# 🔗 HTTP Client
+
+- Axios centralizado
+- Interceptors globales
+- Logging automático
+- x-request-id en headers
+- Manejo global de errores
+
+---
+
+# 🔐 Autenticación
+
+- JWT access_token
+
+Flujo:
+- Login
+- Guardado de token
+- Requests automáticos
+- 401 → logout
+
+---
+
+# 👤 Roles y permisos
+
+Roles:
+- ADMIN
+- EJECUTIVO
+
+Permisos:
+- create
+- update
+- delete
+- view
+
+Helpers:
+- hasRole("ADMIN")
+- hasPermission("create")
+- isAdmin()
+
+---
+
+# 🧾 Proveedores
+
+- Listado
+- Crear
+- Editar
+- Eliminar
+
+---
+
+# 🧩 UI
+
+- PrimeReact
+- React Hook Form
+- Zod
+- Componentes reutilizables
+
+---
+
+# 🎨 Tema
+
+- TailwindCSS
+- Dark mode global
+- Theme switcher
+
+---
+
+# 📊 Logging
+
+- POST /api/logs
+- Request logging
+- Error logging
+- Response logging
+
+---
+
+# ❌ Sesión
+
+Si ocurre 401:
+- Limpiar cookies
+- Limpiar localStorage
+- Redirigir a login
+- Mostrar alerta
+
+---
+
+# ⚙️ Decisiones técnicas
+
+- Axios centralizado
+- Interceptors globales
+- Control de permisos en frontend
+- UI basada en roles
+
+---
+
+# 📁 Estructura
+
+- /app
+- /components
+- /context
+- /features
+- /hooks
+- /lib/http
+- /utils
+
+---
+
+# 🚀 Estado del proyecto
+
+- Auth ✔
+- CRUD proveedores ✔
+- Roles ✔
+- Permisos ✔
+- Interceptors ✔
+- UI ✔
